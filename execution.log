@@ -1,0 +1,42 @@
+\n=== large_mean_shift (mean_shift=5.0) ===
+  Mean gap ACI: 0.8996
+  Mean gap formA: 0.0241
+  Mean reduction: 97.3%
+  Bootstrap 95% CI: [97.2%, 97.5%]
+  In claimed range [60.3%, 74.9%]: False
+  All reps in range: False
+\n=== medium_mean_shift (mean_shift=2.0) ===
+  Mean gap ACI: 0.5434
+  Mean gap formA: 0.0047
+  Mean reduction: 99.1%
+  Bootstrap 95% CI: [98.9%, 99.4%]
+  In claimed range [60.3%, 74.9%]: False
+  All reps in range: False
+\n=== small_mean_shift (mean_shift=1.0) ===
+  Mean gap ACI: 0.1688
+  Mean gap formA: -0.0031
+  Mean reduction: 103.3%
+  Bootstrap 95% CI: [102.2%, 104.4%]
+  In claimed range [60.3%, 74.9%]: False
+  All reps in range: False
+\n=== variance_shift (mean_shift=0.0) ===
+  Mean gap ACI: 0.1491
+  Mean gap formA: -0.0035
+  Mean reduction: 104.2%
+  Bootstrap 95% CI: [102.9%, 105.5%]
+  In claimed range [60.3%, 74.9%]: False
+  All reps in range: False
+\n=== no_break (mean_shift=0.0) ===
+  Mean gap ACI: 0.0041
+  Mean gap formA: -0.0136
+  Mean reduction: 37.2%
+  Bootstrap 95% CI: [31.2%, 43.3%]
+  In claimed range [60.3%, 74.9%]: False
+  All reps in range: False
+\n=== VERDICT ===
+  large_mean_shift: FAIL (mean reduction=97.3%, CI=[97.2%, 97.5%])
+  medium_mean_shift: FAIL (mean reduction=99.1%, CI=[98.9%, 99.4%])
+  small_mean_shift: FAIL (mean reduction=103.3%, CI=[102.2%, 104.4%])
+  variance_shift: FAIL (mean reduction=104.2%, CI=[102.9%, 105.5%])
+  no_break: FAIL (mean reduction=37.2%, CI=[31.2%, 43.3%])
+\nFALSIFIED (given current setup): No configuration produces reductions in [60.3%, 74.9%]
