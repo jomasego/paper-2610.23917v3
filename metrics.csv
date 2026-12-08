@@ -1,6 +1,6 @@
-config,mean_reduction_%,ci_lower_%,ci_upper_%,in_claimed_range,mean_gap_ACI,mean_gap_formA
-large_mean_shift,97.324,97.187,97.461,False,0.8996,0.0241
-medium_mean_shift,99.121,98.869,99.372,False,0.5434,0.0047
-small_mean_shift,103.31,102.216,104.404,False,0.1688,-0.0031
-variance_shift,104.194,102.889,105.499,False,0.1491,-0.0035
-no_break,37.226,31.174,43.277,False,0.0041,-0.0136
+config,delta,sigma2,reps,gap_ACI,gap_restarted_ACI,reduction_pct,ci_lower_pct,ci_upper_pct,authors_reduction_pct,in_claimed_band,ci_excludes_zero
+no_break,0.0,1.0,1000,0.009040,0.008840,2.2124,-8.3338,11.6669,2.21,False,False
+mean_shift,2.0,1.0,1000,0.032160,0.008080,74.8756,72.7442,76.9758,74.88,True,True
+variance_shift,0.0,2.0,1000,0.032660,0.012980,60.2572,57.5831,62.8292,60.26,True,True
+both_shift,2.0,2.0,1000,0.057100,0.020640,63.8529,62.3163,65.3724,63.85,True,True
+large_mean_shift,5.0,1.0,1000,0.092220,0.024120,73.8452,73.0786,74.5939,73.85,True,True

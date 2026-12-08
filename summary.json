@@ -1,0 +1,76 @@
+{
+  "paper": "arXiv:2610.23917v4 (NeurIPS 2026), Section 5 / Table 2",
+  "claim": "Over the first 50 forecasts, restarted ACI cuts ACI's frequency gap by 60.3 to 74.9% on every configuration with a break; on the mean shift the gap falls from 0.0322 to 0.0081.",
+  "verdict": "VERIFIED",
+  "reps_per_config": 1000,
+  "claimed_band_pct": [
+    60.3,
+    74.9
+  ],
+  "all_break_configs_in_band": true,
+  "all_break_ci_lower_above_zero": true,
+  "no_break_ci_contains_zero": true,
+  "mean_shift_gap": {
+    "paper": [
+      0.0322,
+      0.0081
+    ],
+    "ours": [
+      0.03216000000000003,
+      0.008080000000000007
+    ]
+  },
+  "configs": {
+    "no_break": {
+      "reduction_pct": 2.212389380530997,
+      "ci95_pct": [
+        -8.333803611738094,
+        11.666932059448017
+      ],
+      "authors_reduction_pct": 2.21,
+      "gap_ACI": 0.009040000000000006,
+      "gap_restarted_ACI": 0.008840000000000004
+    },
+    "mean_shift": {
+      "reduction_pct": 74.87562189054727,
+      "ci95_pct": [
+        72.74424104831843,
+        76.97575282396316
+      ],
+      "authors_reduction_pct": 74.88,
+      "gap_ACI": 0.03216000000000003,
+      "gap_restarted_ACI": 0.008080000000000007
+    },
+    "variance_shift": {
+      "reduction_pct": 60.257195345988976,
+      "ci95_pct": [
+        57.58309179348324,
+        62.8291775725198
+      ],
+      "authors_reduction_pct": 60.26,
+      "gap_ACI": 0.03266000000000003,
+      "gap_restarted_ACI": 0.01298000000000001
+    },
+    "both_shift": {
+      "reduction_pct": 63.85288966725042,
+      "ci95_pct": [
+        62.31626621752359,
+        65.37239675255911
+      ],
+      "authors_reduction_pct": 63.85,
+      "gap_ACI": 0.05710000000000005,
+      "gap_restarted_ACI": 0.020640000000000023
+    },
+    "large_mean_shift": {
+      "reduction_pct": 73.84515289525048,
+      "ci95_pct": [
+        73.07857221386611,
+        74.59393592768731
+      ],
+      "authors_reduction_pct": 73.85,
+      "gap_ACI": 0.09222000000000002,
+      "gap_restarted_ACI": 0.02412000000000002
+    }
+  },
+  "runtime_seconds": 9.57
+}

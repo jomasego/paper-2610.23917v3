@@ -1,0 +1,10 @@
+{
+  "app": "neurips26-repro-2610-23917",
+  "cpu_cores": 4.0,
+  "memory_mb": 4096,
+  "remote_elapsed_seconds": 87.06,
+  "local_wall_seconds": 91.71,
+  "estimated_usd": 0.01323,
+  "price_note": "Modal CPU list price $0.000038/core-s, 4 cores; memory not billed separately in this estimate",
+  "reps": 1000
+}

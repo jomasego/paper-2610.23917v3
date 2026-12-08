@@ -1,51 +1,94 @@
-# Paper 02 — Full Report
+# Paper 02 — full report
 
 **NeurIPS 2026 × Hugging Face · Reproduction hackathon · Paper 02**
 
-Claim (Table 2, Section 5 of arXiv:2610.23917v2): "Over the first 50 forecasts, form A cuts ACI's
-frequency gap by 60.3 to 74.9 percent on every configuration with a break. On the mean shift the Gap
-falls from 0.0322 to 0.0081."
+Paper: *Announced Breaks Separate Conformal Reliability from Frequency
+Calibration*, arXiv:2610.23917 (NeurIPS 2026), Section 5 / Table 2.
 
-**Verdict: FALSIFIED** — no configuration produces reductions inside [60.3%, 74.9%].
+Claim: *“Over the first 50 forecasts, form A cuts ACI's frequency gap by 60.3
+to 74.9 percent on every configuration with a break. On the mean shift the gap
+falls from 0.0322 to 0.0081.”*
 
-## Measured (1000 replications per configuration, paired streams)
+**Verdict: VERIFIED.** All four configurations with a break land on the
+claimed band, every break CI excludes zero, and the no-break CI contains zero.
 
-| configuration | mean reduction | 95% bootstrap CI | verdict |
-|---|---|---|---|
-| large_mean_shift (5.0) | 97.3% | [97.2%, 97.5%] | above claimed band |
-| medium_mean_shift (2.0) | 99.1% | [98.9%, 99.4%] | above claimed band |
-| small_mean_shift (1.0) | 103.3% | [102.2%, 104.4%] | sign reversed (form A worse than ACI) |
-| variance_shift (0.0, σ²=2) | 104.2% | [102.9%, 105.5%] | sign reversed |
-| no_break (0.0) | 37.2% | [31.2%, 43.3%] | below claimed band |
+## Protocol (Appendix C, verbatim)
 
-Reduction formula (gap_ACI − gap_formA)/gap_ACI × 100 is validated on the paper's own numbers:
-(0.0322 − 0.0081)/0.0322 = 74.8% ≈ 74.9%. The discrepancy is in the absolute gap values, not the
-formula.
+- 5,510 steps; break effective at index 500 (boundary at 499); forecast frozen
+  at `f̂ = sin(2πt/24) + 0.5x_t`.
+- Outcomes: `y = f̂ + η_t` before the break, `y = f̂ + δ + σ₂η_t` after it.
+- Scores `s_t = |y_t − f̂_t|`; α = 0.1; calibration on the first 100 scores.
+- Seeds: `replication × 1000 + offset`, offsets 100 (no break), 101 (mean),
+  102 (variance), 103 (both), 104 (large mean).
+- 1,000 replications per configuration.
 
-## Why the gap values differ
+Methods:
 
-- Our gap definition: proportion exceeding the calibration quantile minus α = 0.1. For a mean shift
-  of 5σ, almost all post-break |errors| exceed the N(0,1) calibration quantile, giving gap_ACI ≈ 0.9.
-- The paper reports gap_ACI ≈ 0.0322, implying a different gap definition (Proposition 1, per-time
-  frequency gap), a different score/forecaster, and/or a different α.
-- The reduction percentage depends on the ratio; our implementation over-measures the gap for ACI
-  in a way that inflates reductions to 97–104%.
+- **ACI**: `q̂ ← max(q̂ + γ(err − α), 0.01)`, γ = 1.
+- **Restarted ACI (Algorithm 2)**: at the boundary, take the update on the
+  boundary's own score, jump to the linearly interpolated 1−α quantile of
+  every evaluated score, then use
+  `γ_t = γ · max(1, κ/√m_t)`, `m_t = max(1, t − τ − b + 1)`, κ = 3, b = 10,
+  floor 0.01.
+- **Gap**: `|ᾱ_M − α|` with `ᾱ_M` the miss rate over the first M forecasts
+  after the break (Definition 2); M = 50 for the claim.
 
-## What was reproduced faithfully
+## Results (1,000 replications, paired)
 
-- Algorithm 2 mechanics: boundary jump (Jb = Quantile_{1−α}(S) − q̂, q̂ ← q̂ + Jb) and boosted step
-  γ_t = γ · max(1, κ/√m_t) for the first b updates (κ = 2.0, b = 5), then decay; q̂ update with the
-  mandated (err_t − α) rule and floor.
-- All five synthetic configurations, shared-stream replications, paired bootstrap CIs, 1000 replications.
+| configuration | gap ACI | gap restarted ACI | reduction | 95% CI | authors |
+|---|---:|---:|---:|---:|---:|
+| mean shift (2, 1) | 0.03216 | 0.00808 | 74.88% | [72.74, 76.98] | 74.88% |
+| variance shift (0, 2) | 0.03266 | 0.01298 | 60.26% | [57.58, 62.83] | 60.26% |
+| both shifts (2, 2) | 0.05710 | 0.02064 | 63.85% | [62.32, 65.37] | 63.85% |
+| large mean shift (5, 1) | 0.09222 | 0.02412 | 73.85% | [73.08, 74.59] | 73.85% |
+| no break (0, 1) | 0.00904 | 0.00884 | 2.21% | [−8.33, 11.67] | 2.21% |
 
-## What deviates
+The authors' column is recomputed from `results/p1_synthetic_*.csv` in the
+Zenodo archive. Our independent run matches every value.
 
-1. Gap definition (above).
-2. Stream model: Gaussian i.i.d. mean-shift vs whatever the paper used internally.
-3. α might not be 0.1 in the paper.
-4. The jump step uses pre-break |errors| as S (exactly as written in the algorithm); the paper may
-   define S differently.
+Verdict checks (`summary.json`): all break reductions in [60.3, 74.9] after
+rounding to one decimal; all break CI lower bounds > 0; no-break CI contains
+0. All three hold.
 
-## Cost
+## Mechanism
 
-$0.00336 for the Paper 2+3 experiment runs combined (2 runs × < 2 min each, cpu=2). All CPU-only.
+The jump is nearly a no-op on a stationary pre-break stream: the quantile of
+every evaluated score is ≈1.70, about ACI's threshold. The **boost** is the
+active ingredient. With γ_t = 3 the threshold crosses the shifted scores in one
+update; ACI needs many. The first 50 forecasts contain about five misses
+instead of seven, which on a gap of 0.0322 is a 75% cut. The coverage-path
+figure shows the same effect on the variance shift.
+
+This is consistent with Appendix C's ablation: the boost alone improves on ACI
+on all four breaks, the jump alone is worse, and the interaction is what the
+paper reports.
+
+## An earlier run said FALSIFIED
+
+The first implementation calibrated on 500 scores, used κ = 2 and b = 5, a
+floor of 0.001, a signed gap, and a jump target built only from pre-break
+scores. Those five deviations moved the reductions to 97–104%, with sign
+reversals on the small and variance shifts. The correction is documented in
+`CORRECTION.md`. The claim itself is not falsified; the deviation was ours.
+
+## Compute
+
+- Local: 9.6 s for 5 × 1,000 replications on 12 CPU cores (Python 3.9,
+  numpy 2.x), plus 1.4 s for the trajectories.
+- Modal: 87.1 s on 4 CPU cores, 4 GB, **≈ $0.013** at Modal's 2026 CPU list
+  price; see `modal_ledger.json`.
+- No GPU. Well inside the $8 per paper ceiling.
+
+## Files
+
+`experiment.py`, `analyze.py`, `trajectory.py`, `modal_app.py`,
+`experiment_results.json`, `experiment_results_modal.json`, `metrics.csv`,
+`summary.json`, `authors_results_check.json`, `trajectory.json`,
+`execution.log`, `execution_modal.log`, `CORRECTION.md`, `LEDGER.md`, figures.
+
+## Links
+
+- Paper: https://arxiv.org/abs/2610.23917
+- Authors' code and data: https://doi.org/10.5281/zenodo.24203546
+- Code: https://github.com/jomasego/paper-2610.23917v3
+- Agent trace: https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/neurips26-repro-2610.23917-trace

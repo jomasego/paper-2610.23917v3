@@ -1,0 +1,16 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.24203546",
+  "files": "results/p1_synthetic_{no_break,mean_shift,var_shift,both_shift,large_mean}.csv",
+  "method": "mean of ACI_gap_M50 and AB-ACI_gap_M50 over the 1,000 replications; reduction = (ACI-AB)/ACI",
+  "reductions_pct": {
+    "no_break": 2.21,
+    "mean_shift": 74.88,
+    "variance_shift": 60.26,
+    "both_shift": 63.85,
+    "large_mean_shift": 73.85
+  },
+  "mean_shift_gaps": {
+    "ACI": 0.03216,
+    "restarted_ACI": 0.00808
+  }
+}

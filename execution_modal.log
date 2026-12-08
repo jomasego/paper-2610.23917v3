@@ -1,0 +1,44 @@
+# Modal run: neurips26-repro-2610-23917
+# cpu=4.0 memory=4096MB reps=1000
+# remote elapsed: 87.1s
+# local wall time: 91.7s
+
+== no_break ==
+  no_break: 200/1000 (3.6s)
+  no_break: 400/1000 (7.0s)
+  no_break: 600/1000 (10.4s)
+  no_break: 800/1000 (13.7s)
+  no_break: 1000/1000 (17.1s)
+== mean_shift ==
+  mean_shift: 200/1000 (3.7s)
+  mean_shift: 400/1000 (7.0s)
+  mean_shift: 600/1000 (10.5s)
+  mean_shift: 800/1000 (13.9s)
+  mean_shift: 1000/1000 (17.2s)
+== variance_shift ==
+  variance_shift: 200/1000 (3.5s)
+  variance_shift: 400/1000 (6.8s)
+  variance_shift: 600/1000 (10.1s)
+  variance_shift: 800/1000 (13.4s)
+  variance_shift: 1000/1000 (16.8s)
+== both_shift ==
+  both_shift: 200/1000 (3.5s)
+  both_shift: 400/1000 (6.9s)
+  both_shift: 600/1000 (10.3s)
+  both_shift: 800/1000 (13.8s)
+  both_shift: 1000/1000 (17.3s)
+== large_mean_shift ==
+  large_mean_shift: 200/1000 (3.6s)
+  large_mean_shift: 400/1000 (7.0s)
+  large_mean_shift: 600/1000 (10.4s)
+  large_mean_shift: 800/1000 (13.8s)
+  large_mean_shift: 1000/1000 (17.3s)
+
+config                 ACI      restarted   reduction   95% CI
+no_break               0.00904  0.00884     2.21%   [-8.33, 11.67]
+mean_shift             0.03216  0.00808    74.88%   [72.74, 76.98]
+variance_shift         0.03266  0.01298    60.26%   [57.58, 62.83]
+both_shift             0.05710  0.02064    63.85%   [62.32, 65.37]
+large_mean_shift       0.09222  0.02412    73.85%   [73.08, 74.59]
+
+wrote experiment_results.json  (86.8s)
